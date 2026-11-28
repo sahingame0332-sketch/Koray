@@ -17,3 +17,6 @@ Cash Code sayfası, satın alma ayrıntısı (Teleport Scroll), satın alma baş
 - Fiyat yazısı para ikonunun sağından sabit aralıkla, sola yaslı (uzun fiyatlarda ikon kaymaz).
 - Cash Code'daki üçüncü taraf logosu alınmadı (boş yuva). Orijinal yazım hataları korundu: "Puchase", "Succcessfully".
 - Unity'de denenmedi.
+
+## Special sekmesi — 1. sayfa (eklendi)
+Kurucuya örnek olarak eklendi: Karivdis 550, Shadow Piece 800, Trina's Piece 800, Genie Spirit (24 Hours) 250 (adet 12), 5000x Premium Hp/Mp Potion 400 (adet 5000), Merchant Search List 300, Character Seal Scroll 2.500, Ibex HP Potion (1080 HP) 1.200, Crisis MP Potion (2880 MP) 1.200. Arka plan Package sayfasıyla birebir aynı (fark 0.0); kaydırma tutamağı üstte (y 266–840). Önizleme `onizlemeler/powerup_special_sayfa1_onizleme.png` (fark 3.3/255).

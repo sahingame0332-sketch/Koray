@@ -74,6 +74,17 @@ namespace Olympos.UI.EditorTools
             p.urunler.Add(Ornek("Scroll of Health 2000 Up", 30, 150, OlymposPowerUpKategori.Scrolls, true));
             p.urunler.Add(Ornek("Teleport Scroll", 50, 0, OlymposPowerUpKategori.Scrolls, false));
             p.urunler.Add(Ornek("Switch Premium", 1, 2800, OlymposPowerUpKategori.Premiums, false));
+            // Special sekmesi 1. sayfa (olculen: arayuz/24-powerup-store.md). anaSayfada=true olanlar Main Page'de de gorunur.
+            p.urunler.Add(Ornek("Karivdis", 1, 550, OlymposPowerUpKategori.Special, true));
+            p.urunler.Add(Ornek("Shadow Piece", 1, 800, OlymposPowerUpKategori.Special, false));
+            p.urunler.Add(Ornek("Trina's Piece", 1, 800, OlymposPowerUpKategori.Special, true));
+            p.urunler.Add(Ornek("Genie Spirit (24 Hours)", 12, 250, OlymposPowerUpKategori.Special, true));
+            p.urunler.Add(Ornek("5000x Premium Hp Potion", 5000, 400, OlymposPowerUpKategori.Special, true));
+            p.urunler.Add(Ornek("5000x Premium Mp Potion", 5000, 400, OlymposPowerUpKategori.Special, true));
+            p.urunler.Add(Ornek("Merchant Search List", 1, 300, OlymposPowerUpKategori.Special, false));
+            p.urunler.Add(Ornek("Character Seal Scroll", 1, 2500, OlymposPowerUpKategori.Special, false));
+            p.urunler.Add(Ornek("Ibex HP Potion (1080 HP)", 5000, 1200, OlymposPowerUpKategori.Special, false));
+            p.urunler.Add(Ornek("Crisis MP Potion (2880 MP)", 5000, 1200, OlymposPowerUpKategori.Special, false));
             var pk = Ornek("Full Package Bundle [NO TRADE]", 1, 5000, OlymposPowerUpKategori.Package, false); pk.paket = true; p.urunler.Add(pk);
 
             // ---------------- satin alma ayrintisi (1026,256) 666 x 740
