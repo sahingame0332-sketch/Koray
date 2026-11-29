@@ -1,0 +1,274 @@
+{
+ "baslik": {
+  "metin": "Full Package Bundle [NOTRADE]",
+  "kutu": [
+   950,
+   208,
+   530,
+   31
+  ],
+  "merkez": [
+   1215.0,
+   223.5
+  ],
+  "renk": "#FCE6E6",
+  "en_iyi": [
+   [
+    0.664,
+    "LiberationSans-Bold",
+    34,
+    0.0
+   ],
+   [
+    0.658,
+    "LiberationSans-Bold",
+    33,
+    0.5
+   ],
+   [
+    0.629,
+    "LiberationSans-Bold",
+    32,
+    1.0
+   ]
+  ]
+ },
+ "store": {
+  "metin": "Store Item",
+  "kutu": [
+   950,
+   248,
+   122,
+   20
+  ],
+  "merkez": [
+   1011.0,
+   258.0
+  ],
+  "renk": "#F5D01A",
+  "en_iyi": [
+   [
+    0.708,
+    "LiberationSans-Regular",
+    26,
+    0.5
+   ],
+   [
+    0.706,
+    "LiberationSans-Regular",
+    27,
+    0.0
+   ],
+   [
+    0.642,
+    "Roboto-Regular",
+    26,
+    0.5
+   ]
+  ]
+ },
+ "saat": {
+  "metin": "Item Hour(s):8640",
+  "kutu": [
+   847,
+   335,
+   254,
+   31
+  ],
+  "merkez": [
+   974.0,
+   350.5
+  ],
+  "renk": "#E01809",
+  "en_iyi": [
+   [
+    0.676,
+    "LiberationSans-Regular",
+    32,
+    0.0
+   ],
+   [
+    0.655,
+    "Roboto-Bold",
+    31,
+    0.0
+   ],
+   [
+    0.599,
+    "Roboto-Regular",
+    32,
+    0.0
+   ]
+  ]
+ },
+ "satir1": {
+  "metin": "Switch Premium Voucher",
+  "kutu": [
+   1023,
+   423,
+   303,
+   21
+  ],
+  "merkez": [
+   1174.5,
+   433.5
+  ],
+  "renk": "#F1DDDD",
+  "en_iyi": [
+   [
+    0.654,
+    "LiberationSans-Regular",
+    27,
+    0.0
+   ],
+   [
+    0.629,
+    "Roboto-Bold",
+    27,
+    0.0
+   ],
+   [
+    0.596,
+    "LiberationSans-Regular",
+    26,
+    0.5
+   ]
+  ]
+ },
+ "satir_uzun": {
+  "metin": "1x2000HP/400Ac/Attack Scroll / NP Scroll / 1xSpeed",
+  "kutu": [
+   858,
+   703,
+   632,
+   35
+  ],
+  "merkez": [
+   1174.0,
+   720.5
+  ],
+  "renk": "#F2DEDE",
+  "en_iyi": [
+   [
+    0.208,
+    "LiberationSans-Bold",
+    35,
+    0.0
+   ],
+   [
+    0.196,
+    "Roboto-Bold",
+    35,
+    0.5
+   ],
+   [
+    0.193,
+    "LiberationSans-Bold",
+    35,
+    0.5
+   ]
+  ]
+ },
+ "info": {
+  "metin": "info : Normal Price of the Package is 9550 Cash.",
+  "kutu": [
+   882,
+   859,
+   584,
+   26
+  ],
+  "merkez": [
+   1174.0,
+   872.0
+  ],
+  "renk": "#F2DEDE",
+  "en_iyi": [
+   [
+    0.589,
+    "Roboto-Bold",
+    27,
+    0.0
+   ],
+   [
+    0.563,
+    "Roboto-Regular",
+    27,
+    0.0
+   ],
+   [
+    0.552,
+    "LiberationSans-Regular",
+    26,
+    0.5
+   ]
+  ]
+ },
+ "not": {
+  "metin": "You can exchange it by pressing the Exchange button.",
+  "kutu": [
+   847,
+   984,
+   652,
+   26
+  ],
+  "merkez": [
+   1173.0,
+   997.0
+  ],
+  "renk": "#F1DDDD",
+  "en_iyi": [
+   [
+    0.599,
+    "LiberationSans-Regular",
+    26,
+    0.5
+   ],
+   [
+    0.589,
+    "Roboto-Bold",
+    27,
+    0.0
+   ],
+   [
+    0.559,
+    "Roboto-Regular",
+    27,
+    0.0
+   ]
+  ]
+ },
+ "close": {
+  "metin": "Close",
+  "kutu": [
+   897,
+   1078,
+   51,
+   16
+  ],
+  "merkez": [
+   922.5,
+   1086.0
+  ],
+  "renk": "#BE1215",
+  "en_iyi": [
+   [
+    0.62,
+    "Roboto-Bold",
+    20,
+    0.0
+   ],
+   [
+    0.583,
+    "LiberationSans-Bold",
+    19,
+    0.0
+   ],
+   [
+    0.579,
+    "LiberationSans-Bold",
+    20,
+    0.0
+   ]
+  ]
+ }
+}

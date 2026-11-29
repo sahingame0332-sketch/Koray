@@ -1,0 +1,55 @@
+{
+ "boyut": [
+  824,
+  904
+ ],
+ "yuva_x": [
+  140,
+  255,
+  370,
+  485,
+  600
+ ],
+ "yuva_y": [
+  128,
+  243,
+  358,
+  474
+ ],
+ "yuva_boyut": 106,
+ "ikon_ic": [
+  6,
+  6,
+  94,
+  94
+ ],
+ "adet_sag_alt": [
+  100,
+  99
+ ],
+ "exchange": [
+  303,
+  696,
+  229,
+  53
+ ],
+ "close": [
+  304,
+  752,
+  228,
+  52
+ ],
+ "kaynak_ikon": [
+  366,
+  808,
+  104,
+  96
+ ],
+ "govde_gecirgenlik_lineer": 0.03,
+ "adet_font": {
+  "font": "LiberationSans-Bold",
+  "punto": 26,
+  "renk": "#F9E5E3",
+  "kontur": 1
+ }
+}
