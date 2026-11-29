@@ -1,0 +1,8 @@
+OLYMPOS-KO · 1298 — Divine paket içerik penceresi (tek başına paket)
+Menü: OLYMPOS > 1298 > Divine İçerik Penceresi Oluştur -> Prefabs/DivineIcerik_1298, ortak Canvas "OlymposOyunIciCanvas (2712x1220)".
+Pencere 681 x 924 (ekranda (833,196)). Zemin düz siyah, LİNEER geçirgenlik 0.017 (alfa 0.983, ölçüldü); Gamma projede eşdeğeri otomatik.
+Krom: ayırıcı çizgi + Close düğmesi (orijinal piksel). İkon yuvası 103 x 102 (oyun verisi).
+Yazılar: başlık Liberation Sans Bold 34 #FCE6E6 (2 px kontur) · "Store Item" LB 25 #F5D01A · "Item Hour(s):N" Liberation Sans 32 #E01809
+  · içerik + notlar Liberation Sans 27 #F1DDDD, ortalı, satır adımı 31 px, genişliğe göre kayar. Gövde yazıları ölçülen 1 px yapay kalınlıkla (Outline aynı renk).
+Kullanım: pencere.Ac("Full Package Divine [NOTRADE]", ikon, 8640, "satır1\nsatır2..."); Close -> onClose.
+Referans/: kullanıcının içerik penceresi görüntüsü (yalnız mağaza bölgesi, kırpılmış). "Bundle" yerine "Divine" (kullanıcı isteği).

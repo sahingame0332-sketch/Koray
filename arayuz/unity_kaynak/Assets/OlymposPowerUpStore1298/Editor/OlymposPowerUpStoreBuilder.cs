@@ -85,7 +85,7 @@ namespace Olympos.UI.EditorTools
             p.urunler.Add(Ornek("Character Seal Scroll", 1, 2500, OlymposPowerUpKategori.Special, false));
             p.urunler.Add(Ornek("Ibex HP Potion (1080 HP)", 5000, 1200, OlymposPowerUpKategori.Special, false));
             p.urunler.Add(Ornek("Crisis MP Potion (2880 MP)", 5000, 1200, OlymposPowerUpKategori.Special, false));
-            var pk = Ornek("Full Package Bundle [NO TRADE]", 1, 5000, OlymposPowerUpKategori.Package, false); pk.paket = true; p.urunler.Add(pk);
+            var pk = Ornek("Full Package Divine [NO TRADE]", 1, 5000, OlymposPowerUpKategori.Package, false); pk.paket = true; p.urunler.Add(pk);
 
             // ---------------- satin alma ayrintisi (1026,256) 666 x 740
             var ay = Bos(go, "SatinAlmaAyrintisi", 1026 - MX, 256, 666, 740);

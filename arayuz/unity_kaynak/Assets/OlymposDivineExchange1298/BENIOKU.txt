@@ -1,0 +1,7 @@
+OLYMPOS-KO · 1298 — Divine Exchange penceresi (tek başına paket)
+Menü: OLYMPOS > 1298 > Divine Exchange Penceresi Oluştur -> Prefabs/DivineExchange_1298, ortak Canvas "OlymposOyunIciCanvas (2712x1220)".
+Pencere 824 x 920, ekranda ortalı (kaynak kırpıntıda konum ve alt kenar görünmüyordu: alt kenar üst kenarın aynası).
+5 x 4 = 20 yuva (106 x 106, adım 115, gri halka + sarı 3 px çerçeve), ikon 94 x 94 içte; adet Liberation Sans Bold 26 #F9E5E3 koyu konturlu, sağ-alt.
+Exchange (303,696) 229x53, Close (304,752) 228x52 — yazılarıyla orijinal piksel. Altta paket ikonu (366,808) 104x96.
+Zemin siyah, LİNEER geçirgenlik ~0.030 (alfa ~0.97) — TAHMİN: arkadaki NPC adları #A6E3F9 varsayılarak; kapalı sahne görüntüsüyle kesinleştirilmeli.
+Kullanım: pencere.Ac(paketIkonu, odulListesi /* (ikon, adet) x 20 */); Exchange -> onExchange, Close -> onClose.
