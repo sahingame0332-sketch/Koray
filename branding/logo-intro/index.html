@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORAY — Logo Intro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+  #ui {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; gap: 8px; align-items: center;
+    font: 14px/1.2 system-ui, sans-serif; color: #cfd;
+    background: rgba(20,30,25,.75); padding: 8px 10px; border-radius: 10px;
+    border: 1px solid rgba(120,255,190,.2);
+  }
+  #ui input[type=text] { width: 120px; background: #0b120f; color: #e9fff4; border: 1px solid #2f5; border-color: rgba(120,255,190,.35); border-radius: 6px; padding: 5px 8px; font: inherit; text-transform: uppercase; }
+  #ui input[type=color] { width: 32px; height: 28px; border: 0; background: none; padding: 0; }
+  #ui button { background: #1d6b48; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .clean #ui { display: none; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ambient" cx="500" cy="470" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" id="ambA" stop-color="#2a5a3c" stop-opacity=".55"/>
+      <stop offset=".45" id="ambB" stop-color="#3a2a10" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- gold -->
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c4"/>
+      <stop offset=".35" stop-color="#ffd24a"/>
+      <stop offset=".7" stop-color="#e08a12"/>
+      <stop offset="1" stop-color="#a24d06"/>
+    </linearGradient>
+    <!-- text metal, colour set from JS -->
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" id="m0"/>
+      <stop offset=".45" id="m1"/>
+      <stop offset=".55" id="m2"/>
+      <stop offset="1" id="m3"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glowGold" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur id="gGoldBlur" in="SourceGraphic" stdDeviation="10" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1.2 0 0 0 .1  0 .8 0 0 .05  0 0 .2 0 0  0 0 0 1.4 0" result="c"/>
+      <feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowText" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur id="gTextBlur" in="SourceGraphic" stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowWhite" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+
+    <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="reflMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect x="0" y="620" width="1000" height="380" fill="url(#reflFade)"/>
+    </mask>
+    <clipPath id="sweepClip"><g id="sweepClipText"></g></clipPath>
+  </defs>
+
+  <rect width="1000" height="1000" fill="#000"/>
+  <rect id="amb" width="1000" height="1000" fill="url(#ambient)" opacity="0"/>
+
+  <g id="scene">
+    <!-- intro loader: white arc -->
+    <g id="loader" transform="translate(500 330)">
+      <circle id="arc" r="34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" filter="url(#glowWhite)"/>
+      <circle id="ball" r="34" fill="#fff" opacity="0" filter="url(#glowWhite)"/>
+    </g>
+    <!-- golden ring that the crown grows from -->
+    <ellipse id="ring" cx="500" cy="420" rx="40" ry="12" fill="none" stroke="url(#gold)" stroke-width="7" opacity="0" filter="url(#glowGold)"/>
+
+    <!-- original crown: three spires, centre diamond -->
+    <g id="crownWrap" opacity="0">
+      <g id="crown" filter="url(#glowGold)">
+        <path d="M-78,70 L-92,-38 L-46,10 L0,-72 L46,10 L92,-38 L78,70 Z"
+              fill="url(#gold)" stroke="#fff1b0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M-60,52 L-68,-6 L-40,26 L0,-40 L40,26 L68,-6 L60,52 Z" fill="#6a2c02" opacity=".35"/>
+        <rect x="-84" y="68" width="168" height="22" rx="5" fill="url(#gold)" stroke="#fff1b0" stroke-width="2"/>
+        <circle cx="-92" cy="-46" r="10" fill="url(#gold)" stroke="#fff4c0" stroke-width="2"/>
+        <circle cx="92" cy="-46" r="10" fill="url(#gold)" stroke="#fff4c0" stroke-width="2"/>
+        <path d="M0,-100 L13,-82 L0,-64 L-13,-82 Z" fill="#fffbe0" stroke="#ffd24a" stroke-width="2"/>
+        <path d="M0,14 L12,30 L0,46 L-12,30 Z" fill="#fffbe0" opacity=".9"/>
+        <circle cx="-44" cy="79" r="4" fill="#fffbe0"/><circle cx="0" cy="79" r="4" fill="#fffbe0"/><circle cx="44" cy="79" r="4" fill="#fffbe0"/>
+      </g>
+    </g>
+
+    <!-- word mark: letters built by JS -->
+    <g id="word" filter="url(#glowText)"></g>
+    <g id="flashes"></g>
+    <rect id="sweep" x="-200" y="430" width="120" height="200" fill="url(#sweepGrad)" clip-path="url(#sweepClip)" opacity="0"/>
+  </g>
+
+  <!-- floor reflection -->
+  <g mask="url(#reflMask)" filter="url(#soft)">
+    <use href="#scene" transform="translate(0 1250) scale(1 -1)"/>
+  </g>
+</svg>
+
+<div id="ui">
+  <input id="txt" type="text" maxlength="10" value="KORAY" aria-label="Yazı">
+  <input id="col" type="color" value="#1fd17d" aria-label="Yazı rengi">
+  <button id="replay">Tekrar oynat</button>
+</div>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.has('clean')) document.body.classList.add('clean');
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const DURATION = 7.5;          // seconds; loops when playing live
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const easeIn = x => x * x * x;
+  const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const backOut = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, x) => a + (b - a) * x;
+
+  function hexToHsl(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    let r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
+    if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+    return [h, s * 100, l * 100];
+  }
+  function setColor(hex) {
+    const [h, s] = hexToHsl(hex);
+    $('m0').setAttribute('stop-color', `hsl(${h} ${s}% 88%)`);
+    $('m1').setAttribute('stop-color', `hsl(${h} ${s}% 52%)`);
+    $('m2').setAttribute('stop-color', `hsl(${h} ${s}% 34%)`);
+    $('m3').setAttribute('stop-color', `hsl(${h} ${s}% 58%)`);
+    $('ambA').setAttribute('stop-color', `hsl(${h} ${Math.min(s, 60)}% 22%)`);
+  }
+
+  let letters = [];
+  function buildWord(text) {
+    text = (text || 'KORAY').toUpperCase().slice(0, 10);
+    const word = $('word'), flashes = $('flashes'), clipG = $('sweepClipText');
+    word.replaceChildren(); flashes.replaceChildren(); clipG.replaceChildren();
+    const size = text.length > 6 ? 130 * 6 / text.length : 130;
+    const font = `900 ${size}px Cinzel, "Liberation Serif", "Times New Roman", serif`;
+    const ctx = document.createElement('canvas').getContext('2d'); ctx.font = font;
+    const tracking = size * 0.08;
+    const widths = [...text].map(c => ctx.measureText(c).width);
+    const total = widths.reduce((a, b) => a + b, 0) + tracking * (text.length - 1);
+    let x = 500 - total / 2; const base = 590;
+    letters = [...text].map((c, i) => {
+      const cx = x + widths[i] / 2; x += widths[i] + tracking;
+      const mk = (fill) => { const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', cx); t.setAttribute('y', base); t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('style', `font:${font}`); t.setAttribute('fill', fill); t.textContent = c; return t; };
+      const g = document.createElementNS(NS, 'g');
+      const green = mk('url(#metal)'); const white = mk('#ffffff');
+      green.setAttribute('stroke', 'rgba(255,255,255,.35)'); green.setAttribute('stroke-width', '1.5');
+      g.append(green, white); word.append(g);
+      const flare = document.createElementNS(NS, 'ellipse');
+      flare.setAttribute('cx', cx); flare.setAttribute('cy', base - size * .35);
+      flare.setAttribute('rx', 6); flare.setAttribute('ry', size * .6); flare.setAttribute('fill', '#fff');
+      flare.setAttribute('filter', 'url(#glowWhite)'); flare.setAttribute('opacity', 0); flashes.append(flare);
+      clipG.append(mk('#fff'));
+      return { g, white, flare, cx, w: widths[i] };
+    });
+    $('sweep').setAttribute('y', base - size); $('sweep').setAttribute('height', size * 1.15);
+    word.dataset.left = 500 - total / 2; word.dataset.right = 500 + total / 2;
+  }
+
+  // ---------- the timeline: everything is a pure function of t ----------
+  function render(t) {
+    // 1) loader arc draws itself while spinning (0 – 1.3s)
+    const C = 2 * Math.PI * 34;
+    const draw = easeInOut(seg(t, 0.1, 1.3));
+    const arc = $('arc');
+    arc.setAttribute('stroke-dasharray', `${C * draw} ${C}`);
+    arc.setAttribute('transform', `rotate(${-90 + t * 360})`);
+    // 2) arc fills into a ball, shrinks, drops (1.3 – 1.9s)
+    const fill = seg(t, 1.25, 1.5), drop = easeIn(seg(t, 1.5, 1.9));
+    $('ball').setAttribute('opacity', fill);
+    arc.setAttribute('opacity', 1 - seg(t, 1.45, 1.55));
+    const ballR = lerp(34, 16, seg(t, 1.45, 1.7));
+    const squash = 1 - 0.35 * Math.sin(Math.PI * seg(t, 1.8, 2.0));
+    $('ball').setAttribute('r', ballR);
+    $('ball').setAttribute('transform', `translate(0 ${drop * 90}) scale(${2 - squash} ${squash})`);
+    $('loader').setAttribute('opacity', 1 - seg(t, 1.9, 2.0));
+
+    // 3) ball becomes a golden ring that rises & widens (1.9 – 2.5s)
+    const ringIn = seg(t, 1.9, 2.05), ringUp = easeOut(seg(t, 2.0, 2.5));
+    const ring = $('ring');
+    ring.setAttribute('opacity', ringIn * (1 - seg(t, 2.6, 2.9)));
+    ring.setAttribute('cy', lerp(420, 425, ringUp));
+    ring.setAttribute('rx', lerp(16, 84, ringUp));
+    ring.setAttribute('ry', lerp(16, 12, ringUp));
+
+    // 4) crown grows up out of the ring (2.3 – 3.2s)
+    const grow = seg(t, 2.3, 3.2);
+    $('crownWrap').setAttribute('opacity', seg(t, 2.3, 2.45));
+    $('crownWrap').setAttribute('transform',
+      `translate(500 ${425 - 90 * backOut(grow)}) scale(${lerp(.9, 1, easeOut(grow))} ${Math.max(.001, backOut(grow))})`);
+    const heat = 1 - seg(t, 2.6, 3.6);                      // starts orange-hot, cools to gold
+    $('gGoldBlur').setAttribute('stdDeviation', 8 + 10 * heat + 2 * Math.sin(t * 3));
+
+    // 5) letters light up one by one with a white flare (2.4 – 4.4s)
+    const n = letters.length, step = 1.6 / Math.max(1, n);
+    letters.forEach((L, i) => {
+      const t0 = 2.4 + i * step;
+      const rise = easeOut(seg(t, t0, t0 + .35));
+      L.g.setAttribute('opacity', rise);
+      L.g.setAttribute('transform', `translate(0 ${(1 - rise) * 18})`);
+      L.white.setAttribute('opacity', 1 - seg(t, t0 + .15, t0 + .9));
+      const f = seg(t, t0 - .05, t0 + .45);
+      L.flare.setAttribute('opacity', Math.sin(Math.PI * f) * .95);
+      L.flare.setAttribute('rx', 3 + 8 * Math.sin(Math.PI * f));
+    });
+    $('gTextBlur').setAttribute('stdDeviation', 4 + 1.5 * Math.sin(t * 2.2) + 6 * (1 - seg(t, 3.5, 4.8)));
+
+    // 6) light sweep across the finished word (4.8 – 5.8s)
+    const sw = easeInOut(seg(t, 4.8, 5.8)), L0 = +$('word').dataset.left, R0 = +$('word').dataset.right;
+    $('sweep').setAttribute('x', lerp(L0 - 160, R0 + 40, sw));
+    $('sweep').setAttribute('opacity', sw > 0 && sw < 1 ? .85 : 0);
+
+    // ambient glow & overall fade-out at loop end
+    $('amb').setAttribute('opacity', seg(t, 2.2, 4.0) * (0.85 + .15 * Math.sin(t * 1.7)));
+    $('stage').style.opacity = 1 - seg(t, DURATION - .5, DURATION);
+  }
+
+  // ---------- wiring ----------
+  const state = { start: performance.now(), capture: q.has('capture') };
+  function rebuild() { buildWord($('txt').value); setColor($('col').value); state.start = performance.now(); }
+  $('txt').value = (q.get('text') || 'KORAY').toUpperCase();
+  if (q.get('color')) $('col').value = '#' + q.get('color').replace('#', '');
+  $('txt').addEventListener('input', rebuild);
+  $('col').addEventListener('input', () => setColor($('col').value));
+  $('replay').addEventListener('click', () => state.start = performance.now());
+
+  window.renderAt = render;                    // used by the video exporter
+  window.DURATION = DURATION;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    rebuild(); render(0); window.ready = true;
+    if (state.capture) return;
+    const loop = now => { render(((now - state.start) / 1000) % DURATION); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
