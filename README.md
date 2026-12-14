@@ -22,6 +22,7 @@ haritasıyla başlıyor.
 | [`tools/analyze_hold_repeat.py`](tools/analyze_hold_repeat.py) | Tekrarlama eğrisi simülatörü ve hedef denetimi |
 | [`tools/unity-compile-check/`](tools/unity-compile-check) | Unity kurmadan C# derleme kontrolü + C#'ın analizle aynı sonucu verdiğini doğrulayan koşum |
 | [`tools/generate_content.py`](tools/generate_content.py) | İçerik üreteci. Tasarım parametrelerini değiştir, çalıştır, içerik + dengeleme raporu yeniden üretilir |
+| [`web/index.html`](web/index.html) | Oyunun tanıtım sitesi: kapak, sınıflar, bölge haritası, hükümdarlar, ön kayıt formu (tek dosya, bağımlılıksız) |
 | `content/*.json` | Üretilen içeriğin okunabilir hâli + `balance_report.txt` |
 
 ## Hızlı başlangıç

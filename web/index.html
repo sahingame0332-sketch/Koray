@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koray tanıtım sitesi</title>
+<meta name="claude:search" content="Koray adlı mobil MMORPG için tanıtım web sitesi. Alacakaranlıkta dağlar, kale ve uçan ejderhadan oluşan resimli bir kapak, dört sınıf, on bölgelik dünya haritası, bölge hükümdarları ve ön kayıt formu içerir. Fantastik oyun açılış sayfası, landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe6d2,#0b1f23);--ink:light-dark(#1b2124,#efe6d2);
+--deep:#12343b;--deep2:#0b2328;--bone:#efe6d2;--ember:#e2462a;--ember2:#ff7a45;
+--card:light-dark(#fbf6ea,#12343b);--line:light-dark(#d8ccb2,#24505a);--mute:light-dark(#55605f,#a9bcb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:19px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;border:0;font:700 17px "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--ember);color:#fff}
+.btn:hover{background:#c93a20}
+.btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 2px rgba(239,230,210,.6)}
+.btn.ghost:hover{background:rgba(239,230,210,.12)}
+:focus-visible{outline:3px solid var(--ember2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--deep2);color:var(--bone);border-bottom:1px solid #24505a}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font:800 24px Cinzel,serif;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:28px;height:28px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto}
+nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;white-space:nowrap;border-radius:6px;font-weight:500}
+nav ul a:hover{background:rgba(239,230,210,.1)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:var(--deep);color:var(--bone);overflow:hidden}
+.hero svg.scene{display:block;width:100%;height:clamp(420px,72vh,720px)}
+.hero .copy{position:absolute;inset:auto 0 0 0;padding:0 max(5vw,16px) clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:14ch;text-shadow:0 2px 24px rgba(5,18,20,.6)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:46ch;text-shadow:0 1px 12px rgba(5,18,20,.8)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.lbl{font:600 13px "Alegreya Sans",sans-serif;fill:#efe6d2;paint-order:stroke;stroke:#0b2328;stroke-width:3px}
+@media(max-width:600px){.lbl.far{display:none}}
+
+/* facts strip */
+.facts{background:var(--ember);color:#fff;padding:22px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px}
+.facts b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Cinzel,serif}
+.facts span{font-size:15px}
+
+/* classes */
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin-top:32px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.cls svg{display:block;width:100%;height:170px}
+.cls .in{padding:18px 20px 22px}
+.cls .role{color:var(--ember);font-weight:700;margin-bottom:6px}
+.cls ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.cls li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px;font-size:15px}
+.cls li i{font-style:normal;color:var(--mute)}
+
+/* world */
+.world{background:var(--deep);color:var(--bone)}
+.world .lead{color:#a9bcb8}
+.road{margin-top:28px;display:grid;gap:8px}
+.zr{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;align-items:center}
+.zr .nm{font-weight:700}
+.zr .nm small{display:block;font-weight:400;color:#a9bcb8;font-size:14px}
+.track{position:relative;height:34px;background:rgba(239,230,210,.07);border-radius:5px}
+.track .seg{position:absolute;top:0;bottom:0;border-radius:5px;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap;color:#0b2328}
+.t-field{background:#8fbf8a}.t-dungeon{background:#8fb6d6}.t-pvp{background:var(--ember);color:#fff!important}.t-arena{background:var(--ember2)}.t-safe{background:var(--bone)}
+.axis{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:14px;font-size:14px;color:#a9bcb8}
+.axis div{display:flex;justify-content:space-between}
+@media(max-width:560px){.zr,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.zr{gap:4px;margin-bottom:6px}}
+
+/* bosses */
+.bosses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:28px}
+.boss{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.boss .lv{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--bone);font:800 20px Cinzel,serif;box-shadow:inset 0 0 0 3px var(--ember)}
+.boss b{display:block;font-size:18px}
+.boss span{color:var(--mute);font-size:15px}
+.boss.final{background:var(--deep);color:var(--bone);border-color:var(--ember)}
+.boss.final span{color:#a9bcb8}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:28px}
+.feat h3{font-size:20px}
+.feat p{color:var(--mute);margin:0}
+.feat .ic{width:44px;height:44px;margin-bottom:12px}
+
+/* signup */
+.join{background:var(--ember);color:#fff}
+.join .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;align-items:center}
+.join p{color:#ffe7dd}
+form{display:grid;gap:12px;background:var(--deep2);padding:24px;border-radius:12px;color:var(--bone)}
+label{font-weight:700;font-size:15px}
+input,select{width:100%;min-height:48px;padding:0 14px;border-radius:6px;border:1px solid #24505a;background:#0b1f23;color:var(--bone);font:16px "Alegreya Sans",sans-serif}
+form .btn{width:100%}
+#msg{min-height:1.5em;margin:0;font-size:15px;color:#ffd2c2}
+
+footer{background:var(--deep2);color:#a9bcb8;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:var(--bone)}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+
+@media(prefers-reduced-motion:no-preference){
+ .drag{animation:fly 14s ease-in-out infinite alternate}
+ .flag{animation:wave 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-90px,26px)}}
+@keyframes wave{from{transform:skewY(-6deg)}to{transform:skewY(6deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 8v9c0 7-5 11-12 13C9 28 4 24 4 17V8z" fill="#e2462a"/><path d="M16 7v19M10 13h12" stroke="#efe6d2" stroke-width="3" stroke-linecap="round"/></svg>Koray</a>
+  <ul>
+   <li><a href="#siniflar">Sınıflar</a></li>
+   <li><a href="#dunya">Dünya</a></li>
+   <li><a href="#hukumdarlar">Hükümdarlar</a></li>
+   <li><a href="#ozellikler">Özellikler</a></li>
+  </ul>
+  <a class="btn" href="#kayit">Ön kayıt</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Alacakaranlıkta Kuzey Şehri kalesi, arkada Ejder Yuvası dağı ve üzerinde uçan bir ejderha">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3138"/><stop offset=".62" stop-color="#2d5f63"/><stop offset="1" stop-color="#e88a55"/></linearGradient>
+   <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff7a45"/></linearGradient>
+   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0b2328" stop-opacity="0"/><stop offset="1" stop-color="#0b2328" stop-opacity=".92"/></linearGradient>
+   <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b2328" stop-opacity=".55"/><stop offset=".5" stop-color="#0b2328" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1440" height="720" fill="url(#sky)"/>
+  <circle cx="900" cy="430" r="120" fill="url(#sun)" opacity=".9"/>
+  <!-- far peaks -->
+  <path d="M0 470 170 360 300 420 470 300 600 400 760 330 900 410 1040 250 1150 330 1260 290 1440 380V720H0z" fill="#4f7d7c" opacity=".75"/>
+  <path d="M1040 250 1000 300 1030 292 1052 318 1076 296z" fill="#dfe9e2" opacity=".85"/>
+  <text class="lbl far" x="1040" y="236" text-anchor="middle">Ejder Yuvası</text>
+  <!-- mid hills -->
+  <path d="M0 540C140 470 260 500 380 470S620 420 760 480 1020 520 1180 470 1380 450 1440 470V720H0z" fill="#2c5853"/>
+  <path d="M380 470C480 460 560 430 620 440L760 480C640 470 520 480 380 470z" fill="#3c6c66"/>
+  <text class="lbl far" x="820" y="468" text-anchor="middle">Gölge Ormanı</text>
+  <!-- forest -->
+  <g fill="#1d4543">
+   <path d="M700 520l18-56 18 56zM730 524l22-70 22 70zM765 522l16-48 16 48zM795 526l20-62 20 62zM828 524l17-50 17 50zM858 528l21-64 21 64zM890 530l15-46 15 46z"/>
+  </g>
+  <g transform="translate(1440 0) scale(-1 1)"><!-- castle cliff -->
+  <path d="M0 720V560C60 540 130 520 210 520 300 520 360 560 420 600 470 640 520 690 560 720z" fill="#163a3d"/>
+  <path d="M0 560C60 540 130 520 210 520 300 520 360 560 420 600L380 604C330 572 280 548 210 546 140 546 70 566 0 586z" fill="#25504f"/>
+  <g transform="translate(120 330)">
+   <rect x="40" y="70" width="150" height="130" fill="#0f2b2e"/>
+   <rect x="40" y="70" width="18" height="130" fill="#1e4544"/>
+   <rect x="0" y="30" width="56" height="170" fill="#123336"/>
+   <rect x="0" y="30" width="12" height="170" fill="#21494a"/>
+   <rect x="172" y="10" width="60" height="190" fill="#123336"/>
+   <rect x="172" y="10" width="12" height="190" fill="#21494a"/>
+   <path d="M-6 30h68l-34-44zM166 10h72l-36-48z" fill="#e2462a"/>
+   <path d="M-6 30h20l14-44z M166 10h22l14-48z" fill="#ff7a45" opacity=".6"/>
+   <path d="M28-14v-30" stroke="#efe6d2" stroke-width="3"/><path class="flag" d="M29-44h30l-8 9 8 9H29z" fill="#efe6d2"/>
+   <path d="M202-38v-34" stroke="#efe6d2" stroke-width="3"/><path class="flag" d="M203-72h34l-9 10 9 10h-34z" fill="#e2462a"/>
+   <path d="M40 70h150v-14h-14v8h-14v-8h-14v8h-14v-8h-14v8h-14v-8h-14v8h-14v-8h-14v8h-14v-8H40z" fill="#0f2b2e"/>
+   <path d="M98 200v-56a17 17 0 0 1 34 0v56z" fill="#ffb36b"/>
+   <rect x="18" y="64" width="12" height="20" rx="6" fill="#ffb36b"/><rect x="196" y="48" width="12" height="20" rx="6" fill="#ffb36b"/><rect x="196" y="110" width="12" height="20" rx="6" fill="#ffb36b"/>
+  </g>
+  </g>
+  <text class="lbl" x="1205" y="270" text-anchor="middle">Kuzey Şehri</text>
+  <!-- dragon -->
+  <g class="drag">
+   <g transform="translate(780 110)" fill="#0b2328">
+    <path d="M0 30C30 20 60 22 90 34 110 40 130 38 150 28 140 44 118 54 92 52 60 50 30 44 0 30z"/>
+    <path d="M60 32C70-10 110-40 170-50 140-30 128-10 124 18 112 8 98 12 92 24 84 18 72 22 60 32z"/>
+    <path d="M40 30C30 0 0-20-40-26-20-10-14 4-14 18-24 14-32 18-34 26z"/>
+    <path d="M0 30-28 22-40 30-26 34z"/>
+    <path d="M150 28C170 22 190 26 210 40 196 36 180 38 168 44z"/>
+   </g>
+  </g>
+  <g transform="translate(1440 0) scale(-1 1)"><!-- foreground -->
+  <path d="M560 720C640 650 760 620 900 630 1060 640 1200 600 1300 610 1380 618 1420 640 1440 650V720z" fill="#0f2b2e"/>
+  <path d="M1250 640l6-40 4 40zM1272 642l9-56 7 56zM1300 646l5-34 4 34z" fill="#0b2328"/>
+  </g>
+  <rect width="1440" height="720" fill="url(#fade)"/>
+  <rect width="1440" height="720" fill="url(#side)"/>
+ </svg>
+ <div class="copy">
+  <div class="wrap">
+   <h1>Kılıcını kuşan, ejderin yuvasına yürü.</h1>
+   <p>Koray; dört sınıf, on bölge ve yedi bölge hükümdarıyla telefonunda oynanan, gerçek zamanlı bir çevrimiçi rol yapma oyunu.</p>
+   <div class="cta"><a class="btn" href="#kayit">Ön kayıt ol</a><a class="btn ghost" href="#siniflar">Sınıfını seç</a></div>
+  </div>
+ </div>
+</header>
+
+<section class="facts" aria-label="Oyun kısaca">
+ <div class="wrap">
+  <div><b>4</b><span>oynanabilir sınıf</span></div>
+  <div><b>40</b><span>beceri, 200 rank</span></div>
+  <div><b>10</b><span>bölge ve zindan</span></div>
+  <div><b>181</b><span>eşya</span></div>
+  <div><b>1–100</b><span>seviye yolculuğu</span></div>
+ </div>
+</section>
+
+<section class="band" id="siniflar">
+ <div class="wrap">
+  <h2>Dört yol, tek dünya</h2>
+  <p class="lead">Her sınıfın on becerisi var; ilki 2. seviyede, sonuncusu 82. seviyede açılır. Aşağıda her sınıfın imza becerileri.</p>
+  <div class="classes" id="cls"></div>
+ </div>
+</section>
+
+<section class="band world" id="dunya">
+ <div class="wrap">
+  <h2>Yeşil Ovalardan Ejder Yuvasına</h2>
+  <p class="lead">İki güvenli şehirden yola çıkıp seviye aralığı yükselen bölgelerde ilerlersin. Çubuklar her bölgenin seviye aralığını gösterir.</p>
+  <div class="road" id="road"></div>
+  <div class="axis" aria-hidden="true"><span></span><div><span>1</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+ </div>
+</section>
+
+<section class="band" id="hukumdarlar">
+ <div class="wrap">
+  <h2>Yedi hükümdar seni bekliyor</h2>
+  <p class="lead">Her bölgenin sonunda bir hükümdar var. En güçlüsü 97. seviyede, Ejder Yuvası'nın derinliğinde.</p>
+  <div class="bosses" id="boss"></div>
+ </div>
+</section>
+
+<section class="band" id="ozellikler" style="background:var(--card);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Neden Koray</h2>
+  <div class="feat">
+   <div><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36 30 14M14 36 36 14M10 10l24 24M34 10 10 34" stroke="#e2462a" stroke-width="4" stroke-linecap="round"/></svg><h3>Savaş Bölgesi ve Arena</h3><p>20. seviyeden sonra açık dünya PvP'si Savaş Bölgesi'nde, düzenli düellolar Arena'da.</p></div>
+   <div><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38 18 14l8 12 6-8 8 20z" fill="#12343b"/><path d="M18 14l4 8-4 2-3-2z" fill="#efe6d2"/></svg><h3>İki zindan</h3><p>Buz Mağarası (55–85) ve Ejder Yuvası (75+) grup halinde girilmek için tasarlandı.</p></div>
+   <div><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36h32M10 36V22M18 36V14M26 36V18M34 36V8" stroke="#e2462a" stroke-width="4" stroke-linecap="round"/></svg><h3>Duvarsız ilerleme</h3><p>Seviye eğrisi simülasyonla ayarlandı: tasarım hedefi 1→100 için yaklaşık 100 saat, hiçbir seviyede ani duvar yok.</p></div>
+   <div><svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="4" width="20" height="36" rx="4" fill="#12343b"/><rect x="15" y="9" width="14" height="24" fill="#e2462a"/></svg><h3>Mobil için yapıldı</h3><p>Dokunmatik kontroller, basılı tutarak hızlı stat dağıtımı ve kısa oturumlara uygun tempo.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band join" id="kayit">
+ <div class="wrap">
+  <div>
+   <h2>İlk sefere katıl</h2>
+   <p>Kapalı test başladığında haber almak için ön kayıt bırak. Sınıf tercihin ilk denge ayarlarında dikkate alınacak.</p>
+  </div>
+  <form id="f" novalidate>
+   <label for="mail">E-posta</label>
+   <input id="mail" type="email" autocomplete="email" placeholder="ornek@eposta.com" required>
+   <label for="sinif">Hangi sınıfla başlayacaksın?</label>
+   <select id="sinif"><option>Savaşçı</option><option>Haydut</option><option>Büyücü</option><option>Rahip</option></select>
+   <button class="btn" type="submit">Ön kayıt ol</button>
+   <p id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap">
+  <a class="logo" href="#top">Koray</a>
+  <span>Geliştirme aşamasında. Ekran görüntüleri ve rakamlar değişebilir.</span>
+  <span>© 2026 Koray</span>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const art={
+ warrior:'<rect width="300" height="170" fill="#12343b"/><circle cx="150" cy="190" r="110" fill="#1e4544"/><path d="M150 20v100" stroke="#efe6d2" stroke-width="10" stroke-linecap="round"/><path d="M126 112h48" stroke="#e2462a" stroke-width="10" stroke-linecap="round"/><path d="M150 112v34" stroke="#8a5a3b" stroke-width="10"/><path d="M92 70h40v50c0 18-10 30-20 36-10-6-20-18-20-36z" fill="#e2462a"/><path d="M92 70h12v50c0 14 4 26 8 32-10-6-20-16-20-32z" fill="#ff7a45"/>',
+ rogue:'<rect width="300" height="170" fill="#12343b"/><circle cx="150" cy="190" r="110" fill="#1e4544"/><path d="M110 40l50 90M190 40l-50 90" stroke="#efe6d2" stroke-width="8" stroke-linecap="round"/><path d="M152 118l14 24M148 118l-14 24" stroke="#e2462a" stroke-width="10" stroke-linecap="round"/><path d="M60 150c30-60 150-60 180 0" fill="none" stroke="#0b2328" stroke-width="14"/>',
+ mage:'<rect width="300" height="170" fill="#12343b"/><circle cx="150" cy="190" r="110" fill="#1e4544"/><path d="M150 150V60" stroke="#8a5a3b" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="48" r="22" fill="#ff7a45"/><circle cx="144" cy="42" r="8" fill="#ffd9a0"/><path d="M110 70q-12-24 4-40M190 70q12-24-4-40" stroke="#e2462a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+ priest:'<rect width="300" height="170" fill="#12343b"/><circle cx="150" cy="190" r="110" fill="#1e4544"/><circle cx="150" cy="78" r="46" fill="#efe6d2" opacity=".15"/><path d="M150 36v90M124 62h52" stroke="#efe6d2" stroke-width="12" stroke-linecap="round"/><path d="M150 36v90" stroke="#ffd9a0" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="62" r="9" fill="#e2462a"/>'
+};
+
+const classes=[
+ {k:'warrior',n:'Savaşçı',r:'Ön cephe, kalkan ve kılıç',d:'Darbeyi karşılayan, düşmanı üzerine çeken ve yakın dövüşte yaran sınıf.',s:[['Sert Vuruş',2],['Kalkan Duvarı',8],['Girdap',55],['Savaş Tanrısı',82]]},
+ {k:'rogue',n:'Haydut',r:'Hız, gizlilik ve menzil',d:'Gölgeden saldıran, zehir ve tuzakla savaşan, okla uzaktan bitiren sınıf.',s:[['Hızlı Kesik',2],['Gölge Adım',8],['Gizlenme',45],['Suikast',82]]},
+ {k:'mage',n:'Büyücü',r:'Ateş, buz ve yıldırım',d:'Alan hasarıyla kalabalıkları dağıtan, düşmanı donduran ve ışınlanan sınıf.',s:[['Ateş Oku',2],['Buz Zinciri',8],['Meteor',55],['Kıyamet',82]]},
+ {k:'priest',n:'Rahip',r:'Şifa, koruma ve lanet',d:'Grubu ayakta tutan, düşenleri dirilten ve gerektiğinde lanetleyen sınıf.',s:[['Kutsal Işık',2],['Koruma',8],['Diriliş',45],['Yeniden Doğuş',82]]}
+];
+document.getElementById('cls').innerHTML=classes.map(c=>`<article class="cls"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[c.k]}</svg><div class="in"><h3>${esc(c.n)}</h3><div class="role">${esc(c.r)}</div><p>${esc(c.d)}</p><ol>${c.s.map(([a,l])=>`<li><span>${esc(a)}</span><i>Sv. ${l}</i></li>`).join('')}</ol></div></article>`).join('');
+
+const T={safe:'Güvenli şehir',field:'Açık alan',dungeon:'Zindan',pvp:'PvP bölgesi',arena:'Arena'};
+const zones=[
+ ['Kuzey Şehri','safe',1,100],['Güney Şehri','safe',1,100],
+ ['Yeşil Ovalar','field',1,20],['Kuru Geçit','field',10,30],['Gölge Ormanı','field',25,45],
+ ['Yanık Tepeler','field',40,65],['Buz Mağarası','dungeon',55,85],['Ejder Yuvası','dungeon',75,100],
+ ['Savaş Bölgesi','pvp',20,100],['Arena','arena',20,100]
+];
+document.getElementById('road').innerHTML=zones.map(([n,t,a,b])=>{
+ const l=(a-1)/99*100,w=Math.max((b-a)/99*100,8);
+ const txt=b>=100?`${a}+`:`${a}–${b}`;
+ return `<div class="zr"><div class="nm">${esc(n)}<small>${T[t]}</small></div><div class="track"><div class="seg t-${t}" style="left:${l}%;width:${Math.min(w,100-l)}%">${txt}</div></div></div>`}).join('');
+
+const bosses=[['Yeşil Ovalar Hükümdarı',22,'Yeşil Ovalar'],['Kuru Geçit Hükümdarı',32,'Kuru Geçit'],['Savaş Bölgesi Hükümdarı',42,'Savaş Bölgesi'],['Gölge Ormanı Hükümdarı',47,'Gölge Ormanı'],['Yanık Tepeler Hükümdarı',62,'Yanık Tepeler'],['Buz Mağarası Hükümdarı',77,'Buz Mağarası'],['Ejder Yuvası Hükümdarı',97,'Ejder Yuvası']];
+document.getElementById('boss').innerHTML=bosses.map(([n,l,z],i)=>`<div class="boss${i==bosses.length-1?' final':''}"><div class="lv">${l}</div><div><b>${esc(n)}</b><span>${esc(z)} · seviye ${l}</span></div></div>`).join('');
+
+const f=document.getElementById('f'),m=document.getElementById('msg'),mail=document.getElementById('mail');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!mail.checkValidity()||!mail.value){m.textContent='Geçerli bir e-posta adresi yaz.';mail.focus();return}
+ m.textContent='Bu bir önizleme: ön kayıt sunucusu henüz bağlı değil, adresin hiçbir yere gönderilmedi.';
+});
+}
+</script>
+</body>
+</html>
